@@ -15,163 +15,234 @@ import {
   Volume2, 
   ShoppingBag, 
   LayoutGrid,
-  FileText
+  FileText,
+  Home,
+  ChevronDown,
+  Maximize2,
+  Wifi,
+  Bell
 } from "lucide-react";
 
 interface ProductCardProps {
   title: string;
+  description: string;
   href: string;
   icon: React.ElementType;
-  gradient: string;
+  className: string;
   index: number;
   key?: string;
 }
 
-const ProductCard = ({ title, href, icon: Icon, gradient, index }: ProductCardProps) => {
+const ProductCard = ({ title, description, href, icon: Icon, className, index }: ProductCardProps) => {
   return (
     <motion.a
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: index * 0.1, duration: 0.5, ease: "easeOut" }}
-      whileHover={{ 
-        rotateY: 15, 
-        scale: 1.03,
-        z: 50,
-        boxShadow: "0 20px 40px rgba(0, 0, 0, 0.2)"
-      }}
-      className={`relative flex items-center p-6 rounded-xl text-white shadow-lg transition-all duration-300 overflow-hidden group perspective-1000 ${gradient}`}
-      style={{ transformStyle: "preserve-3d" }}
+      transition={{ delay: index * 0.05, duration: 0.3 }}
+      whileHover={{ y: -2, boxShadow: "0 10px 25px -5px rgba(0, 0, 0, 0.2)" }}
+      className={`flex items-center p-4 rounded-lg text-white shadow-md transition-all h-[110px] ${className}`}
     >
-      <div className="flex items-center gap-5" style={{ transform: "translateZ(30px)" }}>
-        <div className="p-3 bg-white/20 rounded-lg backdrop-blur-sm group-hover:bg-white/30 transition-colors">
-          <Icon size={32} strokeWidth={2} />
-        </div>
-        <span className="text-lg font-semibold leading-tight text-left">
-          {title}
-        </span>
+      <div className="bg-white rounded-full p-4 mr-4 flex-shrink-0 shadow-inner">
+        <Icon className="text-slate-700" size={32} />
       </div>
-      
-      {/* Subtle background pattern */}
-      <div className="absolute top-0 right-0 -mr-4 -mt-4 opacity-10 group-hover:opacity-20 transition-opacity">
-        <Icon size={120} />
+      <div className="flex flex-col text-left overflow-hidden">
+        <h3 className="text-xl font-bold leading-tight truncate">{title}</h3>
+        <p className="text-sm opacity-90 line-clamp-2 mt-1">{description}</p>
       </div>
     </motion.a>
   );
 };
 
 export default function App() {
+  const navItems = ["Home"];
+
   const products = [
     {
-      title: "BD Products: PO Orders PPT",
+      title: "BD Products: PPT",
+      description: "Business Development Products & PO Orders Presentation",
       href: "https://bdordersppt.edgeone.app/",
       icon: Presentation,
-      gradient: "bg-gradient-to-br from-[#FF6F61] to-[#DE4B3B]",
+      className: "bg-[#d32f2f]", // Red
     },
     {
-      title: "Citizen Centric Services",
+      title: "Citizen Centric",
+      description: "Citizen Centric Services & Public Utility Offerings",
       href: "https://drive.google.com/file/d/1DVElOPPVR7zp2ozmQLCmcOA-fyOubPIE/view?usp=sharing",
       icon: Users,
-      gradient: "bg-gradient-to-br from-[#8BC34A] to-[#689F38]",
+      className: "bg-[#388e3c]", // Green
     },
     {
       title: "Direct Post",
+      description: "Unaddressed direct mail service for advertising",
       href: "https://drive.google.com/file/d/1B1icWf0K50kTgaK47RNdrz1zc8i5sKlT/view?usp=sharing",
       icon: Send,
-      gradient: "bg-gradient-to-br from-[#FFD54F] to-[#FFC107]",
+      className: "bg-[#1976d2]", // Blue
     },
     {
       title: "ePayment",
+      description: "Electronic payment collection and disbursement services",
       href: "https://drive.google.com/file/d/1q09ZTEXMc9wxUxvd5ywgYLjVqwyO28d8/view?usp=sharing",
       icon: CreditCard,
-      gradient: "bg-gradient-to-br from-[#7E57C2] to-[#5E35B1]",
+      className: "bg-[#ef6c00]", // Orange
     },
     {
       title: "ePost",
+      description: "Send electronic messages to physical addresses",
       href: "https://drive.google.com/file/d/1cr0h-aU_h-czFnaejTedPtZUqJ0HW1-W/view?usp=sharing",
       icon: Mail,
-      gradient: "bg-gradient-to-br from-[#00ACC1] to-[#00838F]",
+      className: "bg-[#009688]", // Teal
     },
     {
       title: "Magazine Post",
+      description: "Postal services for periodicals and magazine distribution",
       href: "https://drive.google.com/file/d/1SxjOhAeIG845KTboqUVV5JlfgglaeQb1/view?usp=sharing",
       icon: BookOpen,
-      gradient: "bg-gradient-to-br from-[#D4E157] to-[#C0CA33]",
+      className: "bg-[#7b1fa2]", // Purple
     },
     {
       title: "Media Post",
+      description: "Advertising services on postal vehicles and cards",
       href: "https://drive.google.com/file/d/14BhCH3I_QVahGLYHNMkHHBPX1DslRXJD/view?usp=sharing",
       icon: Volume2,
-      gradient: "bg-gradient-to-br from-[#EF9A9A] to-[#E57373]",
+      className: "bg-[#d32f2f]", // Red
     },
     {
       title: "Retail Post",
+      description: "Sale of various retail products through post offices",
       href: "https://drive.google.com/file/d/1PWYMwhNrmojFmGoCm-GbDE9rrxpa82pL/view?usp=sharing",
       icon: ShoppingBag,
-      gradient: "bg-gradient-to-br from-[#FF8A65] to-[#FF7043]",
+      className: "bg-[#ef6c00]", // Orange
     },
     {
       title: "All BD Products",
+      description: "Comprehensive guide to all Business Development products",
       href: "https://drive.google.com/file/d/1BMLEY5_QVVkJQ22rNUzfJyK36_MhRUjD/view",
       icon: LayoutGrid,
-      gradient: "bg-gradient-to-br from-[#42a5f5] to-[#1e88e5]",
+      className: "bg-[#1976d2]", // Blue
     },
     {
-      title: "PO Order BD/01/2024",
+      title: "PO Order 01/2024",
+      description: "Official PO Order BD/01/2024 documentation",
       href: "https://drive.google.com/file/d/17Ii0KFxbcuHeXSj5wEFsehAiS2V6erkw/view",
       icon: FileText,
-      gradient: "bg-gradient-to-br from-[#a1887f] to-[#795548]",
+      className: "bg-[#388e3c]", // Green
     },
   ];
 
   return (
-    <div className="min-h-screen bg-[#fefae0] flex flex-col font-sans selection:bg-orange-200">
-      {/* Top Banner */}
-      <header className="w-full bg-[#343a40] text-white py-12 px-4 text-center shadow-xl relative overflow-hidden">
-        <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="relative z-10"
-        >
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-3">
-            Business Development Products
-          </h1>
-          <p className="text-xl md:text-2xl font-light opacity-80">
-            Dhenkanal Postal Division • PO Orders : PPT
-          </p>
-        </motion.div>
+    <div className="min-h-screen bg-[#ebebeb] flex flex-col font-sans">
+      {/* Top Header - White Area */}
+      <header className="bg-white py-3 px-4 flex justify-between items-center border-b border-gray-200">
+        <div className="flex items-center space-x-6">
+          <img 
+            src="https://upload.wikimedia.org/wikipedia/commons/5/55/Emblem_of_India.svg" 
+            alt="Emblem of India" 
+            className="h-12 w-auto"
+          />
+          <img 
+            src="https://upload.wikimedia.org/wikipedia/en/3/32/India_Post.svg" 
+            alt="India Post Logo" 
+            className="h-10 w-auto"
+          />
+        </div>
         
-        {/* Decorative Orange Line */}
-        <div className="absolute bottom-0 left-0 w-full h-2 bg-[#fd7e14]" />
-        
-        {/* Subtle background texture/pattern */}
-        <div className="absolute inset-0 opacity-5 pointer-events-none">
-          <div className="absolute inset-0 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:20px_20px]" />
+        <div className="text-center flex-grow">
+          <h1 className="text-3xl font-bold text-[#1c1c1c]">Business Development Products</h1>
+        </div>
+
+        <div className="flex items-center space-x-4">
+          <button className="bg-[#4696d0] text-white px-4 py-1.5 rounded-full text-sm font-bold flex items-center">
+            What's New?
+          </button>
+          <div className="flex items-center space-x-2 text-gray-600">
+            <Maximize2 size={18} />
+            <Wifi size={18} />
+            <div className="relative">
+              <Bell size={18} />
+              <span className="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] rounded-full w-4 h-4 flex items-center justify-center">2</span>
+            </div>
+          </div>
+          <div className="flex flex-col items-end">
+            <div className="flex items-center space-x-2">
+              <span className="text-sm font-bold text-gray-700">Welcome, KALANDI CHARAN</span>
+              <div className="bg-[#fdb913] text-white w-10 h-10 rounded-full flex items-center justify-center font-bold text-lg shadow-sm">
+                KC
+              </div>
+            </div>
+          </div>
         </div>
       </header>
 
-      {/* Main Content */}
-      <main className="flex-grow max-w-7xl mx-auto w-full px-4 py-12 md:py-16">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+      {/* Main Nav - Yellow Bar */}
+      <nav className="bg-[#fdb913] shadow-md z-10 px-4">
+        <ul className="flex items-center h-12 overflow-x-auto no-scrollbar">
+          {navItems.map((item, idx) => (
+            <li key={idx} className="flex items-center px-4 h-full cursor-pointer hover:bg-black/5 transition-colors whitespace-nowrap border-r border-black/10 last:border-r-0">
+              <span className="text-sm font-bold text-[#333]">{item}</span>
+            </li>
+          ))}
+          <li className="flex items-center px-4 h-full cursor-pointer hover:bg-black/5 transition-colors">
+            <span className="text-sm font-bold text-[#333] mr-1">Others</span>
+            <ChevronDown size={14} className="text-[#333]" />
+          </li>
+        </ul>
+      </nav>
+
+      {/* Ticker - Red Bar */}
+      <div className="bg-[#c62828] py-1 text-center">
+        <p className="text-sm font-medium text-white">No news available</p>
+      </div>
+
+      {/* Section Title Bar - Grey */}
+      <div className="bg-[#dee2e6] py-3 px-6 flex justify-between items-center">
+        <div className="flex items-center space-x-2 text-gray-700 text-sm font-medium group cursor-pointer hover:text-black">
+          <LayoutGrid size={16} />
+          <span>Favourites (Ctrl+F)</span>
+        </div>
+        <h2 className="text-2xl font-medium text-[#4a4a4a] absolute left-1/2 -translate-x-1/2">
+          Business Development
+        </h2>
+        <div className="text-gray-500 text-[10px font-mono]">Office ID: 26530013</div>
+      </div>
+
+      {/* Card Grid Container */}
+      <main className="flex-grow p-8 max-w-[1400px] mx-auto w-full relative">
+        {/* Faded background image logic could go here, simulating with a watermark-like style */}
+        <div className="absolute inset-0 opacity-[0.03] pointer-events-none flex items-center justify-center pointer-events-none">
+          <img src="https://upload.wikimedia.org/wikipedia/en/3/32/India_Post.svg" className="w-[500px]" alt="" />
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 relative z-10">
           {products.map((product, index) => (
             <ProductCard
               key={product.title}
               title={product.title}
+              description={product.description}
               href={product.href}
               icon={product.icon}
-              gradient={product.gradient}
+              className={product.className}
               index={index}
             />
           ))}
         </div>
       </main>
 
-      {/* Footer */}
-      <footer className="w-full py-8 px-4 text-center text-[#343a40]/60 text-sm border-t border-[#faedcd]">
-        <p>© {new Date().getFullYear()} Dhenkanal Postal Division. All rights reserved.</p>
+      {/* Footer Title Bar */}
+      <div className="bg-[#dee2e6] py-1 px-4 text-left border-t border-gray-300">
+        <div className="flex items-center space-x-2 text-gray-700 text-sm font-medium">
+          <FileText size={14} />
+          <span>Rules/Guidelines</span>
+        </div>
+      </div>
+
+      {/* Main Footer - Dark Grey */}
+      <footer className="bg-[#333] py-2 px-4 text-center">
+        <p className="text-sm text-white font-light">
+          Designed and Developed by CEPT © Copyright Department of Posts
+        </p>
       </footer>
     </div>
   );

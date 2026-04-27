@@ -1,5 +1,6 @@
 {
-  "name": "Dhenkanal Postal Dashboard",
+  "name": "Business Development Products: PO Orders",
   "description": "A beautifully designed dashboard for Dhenkanal Postal Division Business Development products.",
-  "requestFramePermissions": []
+  "requestFramePermissions": [],
+  "majorCapabilities": []
 }
